@@ -19,6 +19,12 @@ jobs:
 
       - name: Test
         run: go test -race -v -shuffle=on ./...
+      - name: Run pipeline
+        uses: dagger/dagger-for-github@main
+        with:
+          version: latest
+          verb: call
+          args: test
 
   lint:
     name: Lint
@@ -33,3 +39,9 @@ jobs:
 
       - name: Lint
         uses: golangci/golangci-lint-action@v7
+      - name: Run pipeline
+        uses: dagger/dagger-for-github@main
+        with:
+          version: latest
+          verb: call
+          args: test
