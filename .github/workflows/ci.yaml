@@ -38,7 +38,7 @@ jobs:
         uses: actions/setup-go@v5
 
       - name: Lint
-        uses: golangci/golangci-lint-action@v7
+        uses: golangci/golangci-lint-action@v9
       - name: Run pipeline
         uses: dagger/dagger-for-github@main
         with:
